@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Joyeux Anniversaire Angeline</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Police spéciale pour slide 2 -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow-y:scroll;
+  scroll-snap-type:y mandatory;
+}
+
+.slide{
+  height:100vh;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:30px;
+  position:relative;
+
+  /* FOND UNIQUE PARTOUT */
+  background-image:url("100.jpg");
+  background-size:cover;
+  background-position:center;
+}
+
+.overlay{
+  background:rgba(0,0,0,0.55);
+  padding:35px;
+  border-radius:25px;
+  color:white;
+}
+
+h1{font-size:3em;margin-bottom:10px;}
+h2{font-size:2em;margin-bottom:10px;}
+p{font-size:1.3em;max-width:700px;color:white;}
+
+.animal{
+  width:320px;
+  border-radius:20px;
+  margin:20px 0;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.scroll-hint{
+  position:absolute;
+  bottom:20px;
+  font-size:1.2em;
+  color:white;
+  animation:blink 1.5s infinite;
+}
+
+@keyframes blink{
+  0%,100%{opacity:1;}
+  50%{opacity:0.3;}
+}
+
+button{
+  padding:20px 40px;
+  font-size:1.5em;
+  border:none;
+  border-radius:50px;
+  background:#ff4081;
+  color:white;
+  cursor:pointer;
+  position:absolute;
+}
+
+canvas{
+  position:absolute;
+  top:0;
+  left:0;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3" preload="auto"></audio>
+
+<!-- SLIDE 1 -->
+<div class="slide">
+  <div class="overlay">
+    <h1>🎉 Joyeux Anniversaire 🎉</h1>
+    <h2>Zanzè Angeline</h2>
+    <h2>17 Ans ✨</h2>
+  </div>
+  <div class="scroll-hint">⬇️ Descends ⬇️</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+  <div class="overlay">
+    <h1 style="font-family:'Pacifico', cursive;">
+      🐱 Coucou beauté ✨
+    </h1>
+    <img class="animal" src="https://images.unsplash.com/photo-1595433707802-6b2626ef1c91">
+    <p style="font-family:'Pacifico', cursive; font-size:1.5em;">
+      Que tes 17 ans soient remplis de sourires,<br>
+      de lumière et de moments magiques 💖
+    </p>
+  </div>
+  <div class="scroll-hint">⬇️ Descends ⬇️</div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+  <div class="overlay">
+    <h1>✨ La 17ème étoile</h1>
+    <p>
+      À 17 ans, une étoile unique s’allume dans le ciel.<br><br>
+      Elle représente les rêves, la douceur,
+      et la force de devenir soi-même.<br><br>
+      Aujourd’hui, cette étoile porte ton nom 💫
+    </p>
+  </div>
+  <div class="scroll-hint">⬇️ Descends ⬇️</div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+  <div class="overlay">
+    <h1>🎶 Une surprise t’attend</h1>
+    <p>Touche le bouton s’il te laisse 😉</p>
+  </div>
+  <button id="musicBtn">TOUCHE MOI 🎵</button>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+  <div class="overlay">
+    <img class="animal" src="https://images.unsplash.com/photo-1601758123927-196f9a47f7c4">
+    <h1>🐶 Joyeux Anniversaire Angeline !</h1>
+  </div>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide">
+  <h1 style="color:white;">🎆 Pour toi 🎆</h1>
+  <p style="font-size:2em;color:white;">
+    Lawson Jean pierre te souhaite<br>
+    le meilleur des anniversaires 💖
+  </p>
+  <canvas id="fireworks"></canvas>
+</div>
+
+<script>
+const music = document.getElementById("music");
+const btn = document.getElementById("musicBtn");
+
+let moves = 0;
+
+btn.addEventListener("mouseover",()=>{
+  if(moves<3){
+    btn.style.top = Math.random()*70+"%";
+    btn.style.left = Math.random()*70+"%";
+    moves++;
+  }
+});
+
+btn.addEventListener("click",()=>{
+  music.play().catch(()=>{});
+  btn.innerText="🎶 Musique activée";
+});
+
+document.body.addEventListener("click",()=>{
+  music.play().catch(()=>{});
+});
+
+// Feux d’artifice
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function fireworks(){
+  ctx.fillStyle="rgba(0,0,0,0.2)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<60;i++){
+    ctx.fillStyle=`hsl(${Math.random()*360},100%,50%)`;
+    ctx.beginPath();
+    ctx.arc(Math.random()*canvas.width,Math.random()*canvas.height,3,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+setInterval(fireworks,300);
+</script>
+
+</body>
+  </html>
